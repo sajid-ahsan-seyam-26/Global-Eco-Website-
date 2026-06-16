@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Programs | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="eyebrow">Programs</p>
+    <h1>Integrated programs for health, climate, education, food security and community resilience.</h1>
+    <p class="lead">Browse the core program tracks of Green Health Global. Each program can be updated anytime from the admin panel.</p>
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container filter-row">
+    <a class="chip {{ 'active' if not selected_category else '' }}" href="{{ url_for('programs') }}">All</a>
+    {% for cat in categories %}
+      <a class="chip {{ 'active' if selected_category == cat.category else '' }}" href="{{ url_for('programs', category=cat.category) }}">{{ cat.category }}</a>
+    {% endfor %}
+  </div>
+  <div class="container cards-grid">
+    {% for program in programs %}
+    <article class="program-card reveal">
+      <img src="{{ program.image_url }}" alt="{{ program.title }} visual">
+      <div>
+        <span class="card-tag">{{ program.category }}</span>
+        <h2>{{ program.title }}</h2>
+        <p>{{ program.summary }}</p>
+        <a href="{{ url_for('program_detail', slug=program.slug) }}">View details →</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

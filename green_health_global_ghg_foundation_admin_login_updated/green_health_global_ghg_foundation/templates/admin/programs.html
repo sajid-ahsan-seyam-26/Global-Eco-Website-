@@ -1,0 +1,16 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Programs | GHG Admin{% endblock %}
+{% block content %}
+<div class="admin-header"><div><p class="eyebrow">Programs</p><h1>{{ 'Edit Program' if editing else 'Add Program' }}</h1></div></div>
+<form class="admin-form" method="post" enctype="multipart/form-data" action="{{ url_for('admin_program_edit', item_id=editing.id) if editing else url_for('admin_programs') }}">
+  <div class="form-row"><label>Title<input name="title" value="{{ editing.title if editing else '' }}" required></label><label>Category<input name="category" value="{{ editing.category if editing else '' }}" required></label></div>
+  <label>Summary<textarea name="summary" rows="3" required>{{ editing.summary if editing else '' }}</textarea></label>
+  <label>Body<textarea name="body" rows="6" required>{{ editing.body if editing else '' }}</textarea></label>
+  <div class="form-row"><label>Goal<input name="goal" value="{{ editing.goal if editing else '' }}"></label><label>Image URL<input name="image_url" value="{{ editing.image_url if editing else '' }}"></label></div>
+  <label>Upload Image<input type="file" name="image_file" accept="image/*"></label>
+  <label class="checkbox"><input type="checkbox" name="is_featured" {% if editing and editing.is_featured %}checked{% endif %}> Featured on homepage</label>
+  <button class="btn" type="submit">{{ 'Save Changes' if editing else 'Add Program' }}</button>
+  {% if editing %}<a class="btn btn-outline" href="{{ url_for('admin_programs') }}">Cancel</a>{% endif %}
+</form>
+<section class="admin-panel"><h2>All programs</h2><div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Featured</th><th>Actions</th></tr></thead><tbody>{% for row in programs %}<tr><td>{{ row.title }}</td><td>{{ row.category }}</td><td>{{ 'Yes' if row.is_featured else 'No' }}</td><td class="table-actions"><a href="{{ url_for('admin_program_edit', item_id=row.id) }}">Edit</a><form method="post" action="{{ url_for('admin_program_delete', item_id=row.id) }}" onsubmit="return confirm('Delete this program?')"><button type="submit">Delete</button></form></td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

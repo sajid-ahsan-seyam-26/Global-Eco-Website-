@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}{{ site.organization_name }} | GHG Foundation{% endblock %}
+{% block content %}
+<section class="hero hero-official">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill">Youth-led • Non-profit • Bangladesh</span>
+      <h1>Empowering communities through climate action, renewable energy and public health.</h1>
+      <p class="lead">Green Health Global (GHG Foundation) is a non-profit organization committed to promoting climate resilience, renewable energy, sustainable agriculture, public health and community development through innovative and inclusive solutions.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url_for('programs') }}">Explore Programs</a>
+        <a class="btn btn-outline" href="{{ url_for('volunteer') }}">Join the Movement</a>
+      </div>
+      <div class="hero-stats" aria-label="Organization focus statistics">
+        <div><strong data-count="7">0</strong><span>Core Focus Areas</span></div>
+        <div><strong data-count="6">0</strong><span>Priority SDGs</span></div>
+        <div><strong data-count="1">0</strong><span>Flagship Project</span></div>
+      </div>
+    </div>
+    <div class="hero-media hero-media-stack">
+      <img class="hero-main-img" src="{{ url_for('static', filename='img/official/trishal-school-health-program-01.jpeg') }}" alt="Green Health Global team speaking with school students">
+      <div class="hero-logo-card">
+        <img src="{{ url_for('static', filename='img/official/ghg-logo.jpeg') }}" alt="Green Health Global logo">
+        <strong>GHG Foundation</strong>
+        <span>Health & Climate Nexus</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container section-heading split-heading">
+    <div>
+      <p class="eyebrow">Core areas of focus</p>
+      <h2>Health, climate and community development in one integrated platform.</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('programs') }}">View all programs →</a>
+  </div>
+  <div class="container cards-grid">
+    {% for program in programs %}
+    <article class="program-card reveal">
+      <img src="{{ program.image_url }}" alt="{{ program.title }} visual">
+      <div>
+        <span class="card-tag">{{ program.category }}</span>
+        <h3>{{ program.title }}</h3>
+        <p>{{ program.summary }}</p>
+        <a href="{{ url_for('program_detail', slug=program.slug) }}">Explore →</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section impact-band">
+  <div class="container impact-grid">
+    <div>
+      <p class="eyebrow light">Why Green Health Global?</p>
+      <h2>Youth-led action for a healthier, sustainable world.</h2>
+      <p>GHG works with transparent, evidence-aware and community-focused programs that bring together health, environment, education, food security, clean energy and economic empowerment.</p>
+      <a class="btn btn-light" href="{{ url_for('about') }}">Learn About GHG</a>
+    </div>
+    <div class="steps">
+      <div><span>01</span><strong>Youth-led</strong><p>Community-focused action powered by young leaders and volunteers.</p></div>
+      <div><span>02</span><strong>Evidence-aware</strong><p>Research-driven messages that make complex issues easy to understand.</p></div>
+      <div><span>03</span><strong>Partnership-based</strong><p>Collaboration with communities, institutions and impact partners.</p></div>
+      <div><span>04</span><strong>Long-term</strong><p>Sustainable programs designed for practical and lasting impact.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-col align-center">
+    <div>
+      <p class="eyebrow">Flagship project</p>
+      <h2>{{ flagship_project.name }}</h2>
+      <p class="lead">{{ flagship_project.subtitle }}</p>
+      <p>{{ flagship_project.description }}</p>
+      <a class="btn" href="{{ url_for('flagship') }}">View Flagship Project</a>
+    </div>
+    <img class="feature-photo" src="{{ url_for('static', filename='img/official/awareness-posters-03.jpeg') }}" alt="GHG Foundation flagship visual">
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container section-heading split-heading">
+    <div>
+      <p class="eyebrow">Field activities</p>
+      <h2>Real community work from health camps, schools, seminars and support activities.</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('gallery') }}">Open gallery →</a>
+  </div>
+  <div class="container activity-showcase">
+    <img src="{{ url_for('static', filename='img/official/sherpur-medical-camp-04.jpeg') }}" alt="Medical camp activity">
+    <img src="{{ url_for('static', filename='img/official/baust-youth-leadership-seminar-04.jpeg') }}" alt="Youth leadership seminar">
+    <img src="{{ url_for('static', filename='img/official/trishal-school-health-program-03.jpeg') }}" alt="School health program group photo">
+    <img src="{{ url_for('static', filename='img/official/community-iftar-support-02.jpeg') }}" alt="Community support activity">
+  </div>
+</section>
+
+<section class="section contact-cta">
+  <div class="container cta-grid">
+    <div>
+      <p class="eyebrow">Be the change</p>
+      <h2>Become a volunteer, partner with us or support our programs.</h2>
+      <p>Participate as youth leaders, community members or partners and work collectively to build a healthier, sustainable future.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn" href="{{ url_for('volunteer') }}">Join Us</a>
+      <a class="btn btn-outline" href="{{ url_for('contact') }}">Contact Team</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

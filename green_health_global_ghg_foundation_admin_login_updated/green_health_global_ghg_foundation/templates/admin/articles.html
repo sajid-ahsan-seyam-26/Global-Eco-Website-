@@ -1,0 +1,15 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Articles | GHG Admin{% endblock %}
+{% block content %}
+<div class="admin-header"><div><p class="eyebrow">Articles</p><h1>{{ 'Edit Article' if editing else 'Add Article' }}</h1></div></div>
+<form class="admin-form" method="post" enctype="multipart/form-data" action="{{ url_for('admin_article_edit', item_id=editing.id) if editing else url_for('admin_articles') }}">
+  <div class="form-row"><label>Title<input name="title" value="{{ editing.title if editing else '' }}" required></label><label>Published Date<input type="date" name="published_at" value="{{ editing.published_at if editing else '' }}"></label></div>
+  <label>Excerpt<textarea name="excerpt" rows="3" required>{{ editing.excerpt if editing else '' }}</textarea></label>
+  <label>Body<textarea name="body" rows="7" required>{{ editing.body if editing else '' }}</textarea></label>
+  <div class="form-row"><label>Image URL<input name="image_url" value="{{ editing.image_url if editing else '' }}"></label><label>Upload Image<input type="file" name="image_file" accept="image/*"></label></div>
+  <label class="checkbox"><input type="checkbox" name="is_published" {% if not editing or editing.is_published %}checked{% endif %}> Published</label>
+  <button class="btn" type="submit">{{ 'Save Changes' if editing else 'Add Article' }}</button>
+  {% if editing %}<a class="btn btn-outline" href="{{ url_for('admin_articles') }}">Cancel</a>{% endif %}
+</form>
+<section class="admin-panel"><h2>All articles</h2><div class="table-wrap"><table><thead><tr><th>Title</th><th>Date</th><th>Published</th><th>Actions</th></tr></thead><tbody>{% for row in articles %}<tr><td>{{ row.title }}</td><td>{{ row.published_at }}</td><td>{{ 'Yes' if row.is_published else 'No' }}</td><td class="table-actions"><a href="{{ url_for('admin_article_edit', item_id=row.id) }}">Edit</a><form method="post" action="{{ url_for('admin_article_delete', item_id=row.id) }}" onsubmit="return confirm('Delete this article?')"><button type="submit">Delete</button></form></td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

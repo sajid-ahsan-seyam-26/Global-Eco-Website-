@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Admin | {{ site.organization_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a class="brand admin-brand" href="{{ url_for('admin_dashboard') }}"><img src="{{ url_for('static', filename='img/official/ghg-logo.jpeg') }}" alt="Logo"><span><strong>GHG Admin</strong><em>Content manager</em></span></a>
+    <nav>
+      <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('admin_programs') }}">Programs</a>
+      <a href="{{ url_for('admin_articles') }}">Articles</a>
+      <a href="{{ url_for('admin_messages') }}">Messages</a>
+      <a href="{{ url_for('admin_volunteers') }}">Volunteers</a>
+      <a href="{{ url_for('admin_donations') }}">Donations</a>
+      <a href="{{ url_for('admin_settings') }}">Settings</a>
+      <a href="{{ url_for('index') }}" target="_blank" rel="noopener">View Website</a>
+      <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </nav>
+  </aside>
+  <main class="admin-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

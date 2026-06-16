@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Impact | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="eyebrow">Impact model</p>
+    <h1>From awareness to action, from local work to sustainable impact.</h1>
+    <p class="lead">GHG works through community listening, clear education, youth mobilization, practical field action and transparent reporting.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container metric-grid">
+    <div><strong data-count="7">0</strong><span>Core Focus Areas</span></div>
+    <div><strong data-count="6">0</strong><span>Priority SDGs</span></div>
+    <div><strong data-count="1">0</strong><span>Flagship Project</span></div>
+    <div><strong data-count="{{ articles_count }}">0</strong><span>Publications</span></div>
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container timeline">
+    <div><span>Listen</span><h3>Understand community needs</h3><p>Collect local feedback, risks, field context and community priorities.</p></div>
+    <div><span>Educate</span><h3>Translate knowledge clearly</h3><p>Share practical messages on health, climate, food, energy and resilience.</p></div>
+    <div><span>Mobilize</span><h3>Engage youth and partners</h3><p>Train volunteers, coordinate partners and activate local participation.</p></div>
+    <div><span>Implement</span><h3>Run field programs</h3><p>Deliver awareness sessions, camps, workshops, support and publications.</p></div>
+    <div><span>Report</span><h3>Document outcomes</h3><p>Share stories, photos, lessons and next steps with transparency.</p></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container section-heading"><p class="eyebrow">Core focus areas</p><h2>Seven connected pillars for sustainable development.</h2></div>
+  <div class="container focus-grid">
+    {% for item in focus_areas %}<div>{{ item }}</div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

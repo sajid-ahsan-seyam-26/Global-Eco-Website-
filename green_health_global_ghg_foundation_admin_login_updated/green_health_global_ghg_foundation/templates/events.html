@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Activities | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container narrow"><p class="eyebrow">Activities</p><h1>Programs, campaigns and community field activities.</h1><p class="lead">A curated view of Green Health Global activities from medical camps, school sessions, youth leadership programs and community support work.</p></div></section>
+<section class="section section-soft"><div class="container events-list">
+{% for event in events %}
+<article class="event-card reveal"><img src="{{ event.image_url }}" alt="{{ event.title }} visual"><div><time>{{ event.event_date }}</time><h2>{{ event.title }}</h2><p>{{ event.description }}</p><span>{{ event.location }}</span></div></article>
+{% endfor %}
+</div></section>
+{% endblock %}

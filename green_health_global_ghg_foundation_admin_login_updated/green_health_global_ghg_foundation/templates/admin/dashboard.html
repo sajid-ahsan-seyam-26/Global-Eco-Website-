@@ -1,0 +1,12 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Dashboard | GHG Admin{% endblock %}
+{% block content %}
+<div class="admin-header"><div><p class="eyebrow">Dashboard</p><h1>Website control center</h1></div><a class="btn" href="{{ url_for('admin_programs') }}">Add Program</a></div>
+<div class="admin-metrics">
+  {% for label, value in counts.items() %}<div><strong>{{ value }}</strong><span>{{ label|title }}</span></div>{% endfor %}
+</div>
+<div class="admin-grid">
+  <section class="admin-panel"><h2>Latest messages</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th></tr></thead><tbody>{% for row in messages %}<tr><td>{{ row.name }}</td><td>{{ row.email }}</td><td>{{ row.subject }}</td><td>{{ row.created_at }}</td></tr>{% endfor %}</tbody></table></div></section>
+  <section class="admin-panel"><h2>Latest volunteers</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Area</th><th>Date</th></tr></thead><tbody>{% for row in volunteers %}<tr><td>{{ row.name }}</td><td>{{ row.email }}</td><td>{{ row.area }}</td><td>{{ row.created_at }}</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Page Not Found | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container narrow"><p class="eyebrow">404</p><h1>Page not found.</h1><p class="lead">The page you are looking for may have moved. Please return to the homepage or contact the Green Health Global team.</p><a class="btn" href="{{ url_for('index') }}">Go Home</a></div></section>
+{% endblock %}

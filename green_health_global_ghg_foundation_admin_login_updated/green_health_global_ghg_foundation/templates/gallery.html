@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Gallery | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container narrow"><p class="eyebrow">Gallery</p><h1>Official photos, posters, brochures and publication visuals.</h1><p class="lead">All available visual materials from the provided Green Health Global file have been organized into professional gallery sections.</p></div></section>
+{% for title, images in groups %}
+<section class="section {{ 'section-soft' if loop.index is odd else '' }}">
+  <div class="container section-heading"><p class="eyebrow">Gallery</p><h2>{{ title }}</h2></div>
+  <div class="container gallery-grid">
+    {% for image in images %}
+    <a class="gallery-item reveal" href="{{ image }}" target="_blank" rel="noopener"><img src="{{ image }}" alt="{{ title }} photo {{ loop.index }}"></a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

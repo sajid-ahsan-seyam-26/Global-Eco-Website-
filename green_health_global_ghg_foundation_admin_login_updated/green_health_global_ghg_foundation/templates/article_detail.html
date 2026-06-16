@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }} | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero detail-hero"><div class="container two-col align-center"><div><p class="eyebrow">Publication</p><h1>{{ article.title }}</h1><p class="lead">{{ article.excerpt }}</p><time>{{ article.published_at }}</time></div><img class="detail-image" src="{{ article.image_url }}" alt="{{ article.title }} visual"></div></section>
+<section class="section"><article class="container article-body"><p>{{ article.body }}</p></article></section>
+{% endblock %}

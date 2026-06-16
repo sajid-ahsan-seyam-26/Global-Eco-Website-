@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Contact | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container narrow"><p class="eyebrow">Contact</p><h1>Start a conversation with Green Health Global.</h1><p class="lead">Reach out for partnerships, program invitations, volunteer queries, media requests or general information.</p></div></section>
+<section class="section"><div class="container two-col">
+  <form class="form-card" method="post">
+    <label>Name<input name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Phone<input name="phone"></label>
+    <label>Subject<input name="subject" required></label>
+    <label>Message<textarea name="message" rows="6" required></textarea></label>
+    <button class="btn" type="submit">Send Message</button>
+  </form>
+  <aside class="info-card contact-card">
+    <h2>Official contact</h2>
+    <p><strong>Phone:</strong> {{ site.phone_office }}</p>
+    <p><strong>Email:</strong> {{ site.email_primary }}</p>
+    <p><strong>Website:</strong> {{ site.website }}</p>
+    <p><strong>Facebook:</strong> Green Health Global</p>
+    <p><strong>Address:</strong> {{ site.address }}</p>
+    <img src="{{ url_for('static', filename='img/official/ghg-brochure-front.jpeg') }}" alt="Green Health Global official brochure front">
+  </aside>
+</div></section>
+{% endblock %}

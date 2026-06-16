@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.organization_name }}{% endblock %}</title>
+  <meta name="description" content="{{ site.organization_name }} is GHG Foundation, a youth-led non-profit organization working across climate action, renewable energy, public health, sustainable agriculture, education and community development in Bangladesh.">
+  <meta name="theme-color" content="#0d7c4b">
+  <meta property="og:title" content="{{ site.organization_name }} — {{ site.tagline }}">
+  <meta property="og:description" content="Empowering communities through climate action, renewable energy and public health.">
+  <meta property="og:image" content="{{ url_for('static', filename='img/official/trishal-school-health-program-01.jpeg', _external=True) }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "{{ site.organization_name }}",
+    "alternateName": "GHG Foundation",
+    "url": "https://{{ site.website }}",
+    "email": "{{ site.email_primary }}",
+    "telephone": "{{ site.phone_office }}",
+    "address": "{{ site.address }}"
+  }
+  </script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-contact">
+        <span>{{ site.phone_office }}</span>
+        <span>{{ site.email_primary }}</span>
+        <span class="hide-mobile">{{ site.focus_line }}</span>
+      </div>
+      <a class="topbar-admin-login" href="{{ url_for('admin_login') }}">Admin Login</a>
+    </div>
+  </div>
+  <header class="site-header" data-header>
+    <div class="container nav-wrap">
+      <a href="{{ url_for('index') }}" class="brand" aria-label="Green Health Global home">
+        <img src="{{ url_for('static', filename='img/official/ghg-logo.jpeg') }}" alt="Green Health Global official logo">
+        <span><strong>{{ site.organization_name }}</strong><em>{{ site.tagline }}</em></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-label="Open navigation">☰</button>
+      <nav class="nav" data-nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('programs') }}">Programs</a>
+        <a href="{{ url_for('flagship') }}">Flagship</a>
+        <a href="{{ url_for('events') }}">Activities</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+        <a href="{{ url_for('news') }}">Magazine</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a class="btn btn-small" href="{{ url_for('volunteer') }}">Join Us</a>
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap container">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <section class="newsletter-section">
+    <div class="container newsletter-card">
+      <div>
+        <p class="eyebrow">Stay connected</p>
+        <h2>Receive climate, health and community action updates.</h2>
+      </div>
+      <form class="newsletter-form" action="{{ url_for('newsletter') }}" method="post">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" name="email" type="email" placeholder="Enter your email" required>
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="{{ url_for('index') }}">
+          <img src="{{ url_for('static', filename='img/official/ghg-logo.jpeg') }}" alt="Green Health Global official logo">
+          <span><strong>{{ site.organization_name }}</strong><em>{{ site.tagline }}</em></span>
+        </a>
+        <p>Empowering communities through climate action, renewable energy, public health, sustainable agriculture, education and inclusive community development.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('programs') }}">Programs</a>
+        <a href="{{ url_for('flagship') }}">Flagship Project</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+        <a href="{{ url_for('volunteer') }}">Join Us</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>{{ site.address }}</p>
+        <p>{{ site.phone_office }}</p>
+        <p>{{ site.email_primary }}</p>
+      </div>
+      <div>
+        <h3>Social</h3>
+        <a href="{{ site.facebook_url }}" target="_blank" rel="noopener">Facebook</a>
+        <a href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram</a>
+        <a href="{{ url_for('admin_login') }}">Admin Login</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {{ current_year }} {{ site.organization_name }}. All rights reserved.</span>
+      <span>Walk in the conviction of change.</span>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

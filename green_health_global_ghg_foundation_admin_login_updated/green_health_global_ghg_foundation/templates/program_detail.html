@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ program.title }} | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero detail-hero">
+  <div class="container two-col align-center">
+    <div>
+      <p class="eyebrow">{{ program.category }}</p>
+      <h1>{{ program.title }}</h1>
+      <p class="lead">{{ program.summary }}</p>
+      <a class="btn" href="{{ url_for('volunteer') }}">Join this program</a>
+    </div>
+    <img class="detail-image" src="{{ program.image_url }}" alt="{{ program.title }} visual">
+  </div>
+</section>
+<section class="section">
+  <div class="container article-body">
+    <h2>Program overview</h2>
+    <p>{{ program.body }}</p>
+    {% if program.goal %}<blockquote>{{ program.goal }}</blockquote>{% endif %}
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container section-heading"><p class="eyebrow">More programs</p><h2>Explore related work.</h2></div>
+  <div class="container cards-grid three">
+    {% for item in related %}
+    <article class="mini-card">
+      <img src="{{ item.image_url }}" alt="{{ item.title }} visual">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.summary }}</p>
+      <a href="{{ url_for('program_detail', slug=item.slug) }}">Explore →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

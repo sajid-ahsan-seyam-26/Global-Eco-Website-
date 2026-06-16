@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}About | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="eyebrow">About us</p>
+    <h1>A youth-led non-profit working where health, climate and community development meet.</h1>
+    <p class="lead">Green Health Global (GHG Foundation) is an independent non-profit, non-political and non-religious organization dedicated to improving health, climate resilience, education, food security and economic empowerment.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container two-col align-center">
+    <div>
+      <p class="eyebrow">Who we are</p>
+      <h2>We believe healthy people and a healthy planet go hand in hand.</h2>
+      <p>Green Health Global works to improve lives through climate action, renewable energy, environmental conservation, sustainable agriculture, public health, education and community empowerment.</p>
+      <p>By empowering young leaders and engaging communities, GHG works to create sustainable and lasting impact locally and globally.</p>
+    </div>
+    <div class="info-card official-card">
+      <img class="official-logo-large" src="{{ url_for('static', filename='img/official/ghg-logo.jpeg') }}" alt="Green Health Global official logo">
+      <h3>Official information</h3>
+      <p><strong>Organization:</strong> {{ site.organization_name }} (GHG Foundation)</p>
+      <p><strong>Focus:</strong> {{ site.focus_line }}</p>
+      <p><strong>Email:</strong> {{ site.email_primary }}</p>
+      <p><strong>Phone:</strong> {{ site.phone_office }}</p>
+      <p><strong>Address:</strong> {{ site.address }}</p>
+    </div>
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container two-col">
+    <div class="mission-card">
+      <p class="eyebrow">Vision</p>
+      <h2>A sustainable, healthy and climate-resilient world.</h2>
+      <p>GHG envisions a world where every community has access to clean energy, quality healthcare, resilient ecosystems, sustainable food systems, inclusive education, environmental justice and dignified economic opportunities.</p>
+    </div>
+    <div class="mission-card">
+      <p class="eyebrow">Mission</p>
+      <h2>Inclusive programs that advance public health and climate resilience.</h2>
+      <p>Our mission is to design and implement impactful, inclusive and community-driven programs that advance public health and well-being, strengthen climate and environmental resilience, promote quality education and skills development, ensure food security and enable sustainable economic empowerment.</p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container section-heading"><p class="eyebrow">Mission priorities</p><h2>What we promote through our work.</h2></div>
+  <div class="container focus-grid">
+    <div>Promote Climate Action</div>
+    <div>Expand Renewable Energy</div>
+    <div>Improve Community Health</div>
+    <div>Support Sustainable Agriculture</div>
+    <div>Empower Youth & Women</div>
+    <div>Encourage Innovation</div>
+    <div>Strengthen Global Partnerships</div>
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container section-heading"><p class="eyebrow">Core values</p><h2>What guides the work.</h2></div>
+  <div class="container value-grid values-five">
+    {% for title, text in core_values %}
+    <div><span>0{{ loop.index }}</span><h3>{{ title }}</h3><p>{{ text }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="section">
+  <div class="container section-heading"><p class="eyebrow">SDGs we support</p><h2>Priority Sustainable Development Goals.</h2></div>
+  <div class="container sdg-grid">
+    {% for number, label in sdg_cards %}
+    <div class="sdg-card"><strong>SDG {{ number }}</strong><span>{{ label }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container section-heading"><p class="eyebrow">Team</p><h2>Leadership and coordination.</h2></div>
+  <div class="container team-grid">
+    {% for member in team %}
+    <article class="team-card">
+      <img src="{{ member.image_url or url_for('static', filename='img/official/ghg-logo.jpeg') }}" alt="{{ member.name }} profile image">
+      <h3>{{ member.name }}</h3>
+      <p class="role">{{ member.role }}</p>
+      <p>{{ member.bio }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

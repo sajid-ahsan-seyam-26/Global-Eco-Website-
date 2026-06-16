@@ -1,0 +1,11 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Settings | GHG Admin{% endblock %}
+{% block content %}
+<div class="admin-header"><div><p class="eyebrow">Settings</p><h1>Organization settings</h1></div></div>
+<form class="admin-form" method="post">
+  {% for key, value in settings.items() %}
+    <label>{{ key.replace('_', ' ')|title }}<input name="{{ key }}" value="{{ value }}"></label>
+  {% endfor %}
+  <button class="btn" type="submit">Save Settings</button>
+</form>
+{% endblock %}

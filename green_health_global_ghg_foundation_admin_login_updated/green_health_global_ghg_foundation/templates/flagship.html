@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Flagship Project | {{ site.organization_name }}{% endblock %}
+{% block content %}
+<section class="page-hero detail-hero">
+  <div class="container two-col align-center">
+    <div>
+      <p class="eyebrow">Flagship project</p>
+      <h1>{{ flagship_project.name }}</h1>
+      <p class="lead">{{ flagship_project.subtitle }}</p>
+      <p>{{ flagship_project.description }}</p>
+      <a class="btn" href="{{ url_for('contact') }}">Discuss Partnership</a>
+    </div>
+    <img class="detail-image" src="{{ flagship_project.image }}" alt="Urban Green Power Bangladesh flagship project visual">
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="container section-heading"><p class="eyebrow">Integrated development hubs</p><h2>Three pillars of UGPB.</h2></div>
+  <div class="container cards-grid three">
+    <article class="mini-card"><img src="{{ url_for('static', filename='img/official/awareness-posters-03.jpeg') }}" alt="Solar and climate-smart development visual"><h3>Renewable Energy</h3><p>Promoting solar energy and clean power access as a foundation for healthier and more resilient communities.</p></article>
+    <article class="mini-card"><img src="{{ url_for('static', filename='img/official/trishal-school-health-program-07.jpeg') }}" alt="Community agriculture and education visual"><h3>Climate-smart Agriculture</h3><p>Connecting food security, rooftop gardening, urban agriculture and sustainable local food systems.</p></article>
+    <article class="mini-card"><img src="{{ url_for('static', filename='img/official/sherpur-medical-camp-03.jpeg') }}" alt="Digital health and medical support visual"><h3>Digital Health Hubs</h3><p>Expanding community-based health awareness, screenings, digital support and prevention-focused guidance.</p></article>
+  </div>
+</section>
+<section class="section">
+  <div class="container cta-grid">
+    <div><p class="eyebrow">Partnership-ready</p><h2>Designed for collaboration, innovation and measurable community impact.</h2><p>UGPB can connect local communities, youth volunteers, institutions and development partners around clean energy, health and climate-resilient livelihoods.</p></div>
+    <div class="cta-actions"><a class="btn" href="{{ url_for('contact') }}">Contact GHG</a><a class="btn btn-outline" href="{{ url_for('gallery') }}">View Gallery</a></div>
+  </div>
+</section>
+{% endblock %}
